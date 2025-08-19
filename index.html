@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YOUR NAME — Portfolio</title>
+  <meta name="description" content="Personal portfolio, projects, and contact links." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230ea5e9'/%3E%3Ctext x='50' y='58' font-family='system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji' font-size='56' text-anchor='middle' fill='white'%3E%3C![CDATA[%F0%9F%90%8D]]%3E%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg: #0b1220; /* dark */
+      --panel: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --brand: #0ea5e9;
+      --brand-2: #22d3ee;
+      --ring: rgba(14,165,233,.4);
+      --card: #111827;
+      --accent: #1f2937;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    [data-theme="light"]{
+      --bg: #f8fafc; /* light */
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #2563eb;
+      --brand-2: #22c55e;
+      --ring: rgba(37,99,235,.25);
+      --card: #ffffff;
+      --accent: #e2e8f0;
+      --shadow: 0 8px 24px rgba(2,6,23,.08);
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+      background: radial-gradient(1200px 600px at 10% -20%, rgba(14,165,233,.20), transparent 60%),
+                  radial-gradient(1000px 500px at 110% 10%, rgba(34,211,238,.18), transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container{ max-width: 1100px; margin: 0 auto; padding: 28px; }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; padding: 10px 0 20px;
+    }
+    .logo{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text); }
+    .logo .mark{ width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); font-weight:700; }
+    .logo span{ font-weight: 700; letter-spacing:.5px; }
+    nav a{ color: var(--muted); text-decoration:none; margin-left:16px; font-weight:600; }
+    nav a:hover{ color: var(--text); }
+    .btn{ appearance:none; border:none; padding:12px 16px; border-radius:14px; background: var(--brand); color:white; font-weight:700; box-shadow: var(--shadow); cursor:pointer; }
+    .btn.ghost{ background: transparent; border:1px solid var(--accent); color: var(--text); }
+    .btn:focus{ outline: 3px solid var(--ring); outline-offset: 2px; }
+    .hero{
+      display:grid; grid-template-columns: 1.3fr .7fr; gap: 26px; align-items:center; padding: 40px 0 20px;
+    }
+    .hero h1{ font-size: clamp(32px, 5vw, 56px); line-height:1.1; margin: 8px 0 12px; }
+    .hero p{ color:var(--muted); font-size: clamp(16px, 2.2vw, 18px); max-width: 65ch; }
+    .chip{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--accent); border-radius:999px; font-weight:600; color: var(--muted); }
+    .hero-graphic{ aspect-ratio: 1/1; border-radius: 24px; background: linear-gradient(120deg, rgba(14,165,233,.25), rgba(34,211,238,.22)); border:1px solid var(--accent); box-shadow: var(--shadow); display:grid; place-items:center; }
+    .hero-graphic svg{ width:72%; height:auto; }
+    .stack{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin: 18px 0 0; }
+    .stack .tag{ padding:8px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border:1px solid var(--accent); font-size: 14px; color: var(--muted); }
+
+    .section{ padding: 28px 0 14px; }
+    .section h2{ font-size: clamp(22px, 2.8vw, 32px); margin: 8px 0 12px; }
+
+    .grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card{ background: var(--card); border: 1px solid var(--accent); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover{ transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+    .card h3{ margin: 6px 0 10px; font-size: 18px; }
+    .card p{ color: var(--muted); font-size: 15px; }
+    .card .actions{ display:flex; gap:10px; margin-top:14px; }
+
+    .about{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .about p{ color: var(--muted); }
+
+    .contact{ display:grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    form{ display:grid; gap:10px; }
+    input, textarea{ width:100%; padding:12px 14px; border-radius: 12px; border:1px solid var(--accent); background: transparent; color: var(--text); font: inherit; }
+    textarea{ min-height: 130px; }
+    label{ font-weight: 700; font-size: 14px; color: var(--muted); }
